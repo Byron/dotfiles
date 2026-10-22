@@ -45,6 +45,13 @@ settings. `STARSHIP_CONFIG` and `STARSHIP_EXE` are resolved by the installer;
 theme edits apply to subsequent prompts. Exit status, pipeline status, working
 directory and the owned job count are passed to Starship.
 
+With `eza` installed by Cargo, `ls` runs `eza` and `l` runs `eza -abgl`
+(all entries, binary file sizes, group and long view), matching the shared `l`
+shortcut. Both forward arguments unchanged, for example `ls -a` or
+`l "C:/path with spaces"`. Open a new pane or run
+`source "$XDG_CONFIG_HOME/fish/config.fish"` to load startup changes in an existing
+native shell.
+
 This is a separate native startup file. The full POSIX `../fish/config.fish`,
 autoloaded functions, `conf.d` snippets and scripted key bindings still require
 features absent from native Fish. Starship's regular `init fish` script also

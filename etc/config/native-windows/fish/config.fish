@@ -14,6 +14,16 @@ for directory in "$HOME/.cargo/bin" "$HOME/.npm-global/bin"
     end
 end
 
+# Listing shortcuts use the Cargo-installed eza on the native PATH.
+function ls
+    command eza $argv
+end
+
+# Match the long listing shortcut in the shared POSIX configuration.
+function l
+    command eza -abgl $argv
+end
+
 # tmuxx supplies these checkout paths. This fallback also permits explicitly
 # sourcing this adapter when FISH_DOTFILES_ROOT is set by another launcher.
 if not set -q STARSHIP_CONFIG; and set -q FISH_DOTFILES_ROOT
