@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 import time
@@ -32,6 +33,7 @@ def main():
     base = [str(args.tmuxx.resolve()), "-L", label]
     with tempfile.TemporaryDirectory(prefix="native-fish-dotfiles-") as temporary:
         root = Path(temporary)
+        fish_config_home = root / "config"
         cache = root / "starship-cache"
         cache.mkdir()
         next_directory = root / "next directory"
@@ -43,13 +45,32 @@ def main():
                    str(dotfiles / "bin/install-native-fish.ps1"),
                    "-DotfilesRoot", str(dotfiles), "-FishExe", str(args.fish.resolve()),
                    "-StarshipExe", starship, "-RusttyConfig", str(rustty_config),
-                   "-TmuxxConfig", str(tmux_config)]
+                   "-TmuxxConfig", str(tmux_config),
+                   "-FishConfigHome", str(fish_config_home)]
         subprocess.run(install, check=True, capture_output=True, timeout=20,
                        creationflags=subprocess.CREATE_NO_WINDOW)
-        first = (rustty_config.read_bytes(), tmux_config.read_bytes())
+        loader = fish_config_home / "fish" / "config.fish"
+        links = [fish_config_home / "fish" / name for name in ("conf.d", "functions", "completions")]
+
+        def installed_state():
+            for link in links:
+                assert link.lstat().st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT, link
+                assert link.resolve() == (dotfiles / "etc/config/fish" / link.name).resolve(), link
+            return (
+                rustty_config.read_bytes(), tmux_config.read_bytes(),
+                loader.read_bytes(), loader.stat().st_mtime_ns,
+                [(str(link.resolve()), link.lstat().st_ino, link.lstat().st_mtime_ns) for link in links],
+                sorted(path.name for path in loader.parent.glob("backup-*")),
+            )
+
+        first = installed_state()
         subprocess.run(install, check=True, capture_output=True, timeout=20,
                        creationflags=subprocess.CREATE_NO_WINDOW)
-        assert first == (rustty_config.read_bytes(), tmux_config.read_bytes())
+        assert first == installed_state(), "reinstallation changed loader/junctions/configuration"
+        loader_text = loader.read_text(encoding="utf-8")
+        assert "status is-native-windows" in loader_text
+        assert (dotfiles / "etc/config/native-windows/fish/config.fish").as_posix() in loader_text
+        assert (dotfiles / "etc/config/fish/config.fish").as_posix() in loader_text
         assert rustty_config.read_text(encoding="utf-8").startswith("renderer = auto\n")
         assert "tmuxx-config-file = " in rustty_config.read_text(encoding="utf-8")
         with tmux_config.open("a", encoding="utf-8") as file:
@@ -62,9 +83,18 @@ def main():
             STARSHIP_CACHE=str(cache),
             STARSHIP_LOG="error",
             TERM="xterm-256color",
+            MSYSTEM="MINGW64",
+            SHELL=r"C:\Program Files\Git\usr\bin\bash.exe",
         )
         for name in ("TMUX", "TMUXX_ENDPOINT"):
             env.pop(name, None)
+        # Backend identity must not follow inherited MSYS/Bash environment data.
+        probe = subprocess.run(
+            [str(args.fish.resolve()), "--no-config", "-c", "status is-native-windows"],
+            env=env, cwd=root, stdin=subprocess.DEVNULL, capture_output=True,
+            timeout=10, creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+        assert probe.returncode == 0, (probe.stdout, probe.stderr)
 
         def run(*arguments, check=True):
             return subprocess.run(
@@ -133,7 +163,13 @@ def main():
             send("printf 'ADAPTER_ENV:%s|%s|%s\\n' \"$EDITOR\" \"$VISUAL\" \"$STARSHIP_SHELL\"")
             expect("ADAPTER_ENV:hx|hx|fish")
             send("printf 'ADAPTER_CONFIG:%s\\n' \"$STARSHIP_CONFIG\"")
-            expect("ADAPTER_CONFIG:" + str(dotfiles / "etc/config/starship.toml"))
+            expect("ADAPTER_CONFIG:" + (dotfiles / "etc/config/starship.toml").as_posix())
+            send("printf 'ADAPTER_NATIVE_CONFIG:%s\\n' \"$FISH_NATIVE_CONFIG_HOME\"")
+            expect("ADAPTER_NATIVE_CONFIG:" + str(fish_config_home))
+            send("set -q XDG_CONFIG_HOME; printf 'ADAPTER_XDG:%s\\n' \"$status\"")
+            expect("ADAPTER_XDG:1")
+            send("status is-native-windows; printf 'ADAPTER_NATIVE:%s\\n' \"$status\"")
+            expect("ADAPTER_NATIVE:0")
             send("printf 'ADAPTER_SHELL:%s\\n' \"$SHELL\"")
             expect("ADAPTER_SHELL:" + str(args.fish.resolve()))
             send("false")
@@ -159,7 +195,7 @@ def main():
                 if time.monotonic() > deadline:
                     raise AssertionError("native shell did not exit cleanly")
                 time.sleep(0.04)
-            print("PASS native Fish installer/tmuxx launch: direct release shell, shared Starship config/ANSI/cwd, Bash startup, status and pipeline preservation")
+            print("PASS native Fish installer/tmuxx launch: shared loader/junction idempotence, backend identity, Starship config/ANSI/cwd, Bash startup, status and pipeline preservation")
         finally:
             if owner.poll() is None:
                 try:

@@ -4,6 +4,7 @@ param(
     [string]$DotfilesRoot = (Join-Path $PSScriptRoot '..'),
     [string]$FishExe = '',
     [string]$StarshipExe = '',
+    [string]$FishConfigHome = (Join-Path $env:USERPROFILE '.config'),
     [string]$RusttyConfig = (Join-Path $env:APPDATA 'rustty/rustty.txt'),
     [string]$TmuxxConfig = (Join-Path $env:APPDATA 'tmuxx/native-fish.conf'),
     [string]$TmuxxExe = '',
@@ -20,9 +21,9 @@ $version = & $FishExe --version
 if ($LASTEXITCODE -ne 0 -or $version -notmatch '\(native\)') {
     throw 'FishExe must be a native Windows Fish release build.'
 }
-& $FishExe --interactive-language=bash --no-config -c true
+& $FishExe --interactive-language=bash --no-config -c 'status is-native-windows'
 if ($LASTEXITCODE -ne 0) {
-    throw 'This native Fish build does not support Bash-style input. Rebuild the release binary first.'
+    throw 'This native Fish build does not support Bash-style input and backend detection. Rebuild the release binary first.'
 }
 if (!$StarshipExe) {
     $StarshipExe = Join-Path $env:USERPROFILE '.cargo/bin/starship.exe'
@@ -31,9 +32,9 @@ if (!$StarshipExe) {
     }
 }
 $StarshipExe = (Resolve-Path -LiteralPath $StarshipExe).Path
-$nativeConfig = (Resolve-Path -LiteralPath (Join-Path $DotfilesRoot 'etc/config/native-windows')).Path
+$nativeConfig = [IO.Path]::GetFullPath($FishConfigHome)
 $starshipConfig = (Resolve-Path -LiteralPath (Join-Path $DotfilesRoot 'etc/config/starship.toml')).Path
-if (!(Test-Path -LiteralPath (Join-Path $nativeConfig 'fish/config.fish') -PathType Leaf)) {
+if (!(Test-Path -LiteralPath (Join-Path $DotfilesRoot 'etc/config/native-windows/fish/config.fish') -PathType Leaf)) {
     throw 'The dotfiles native Fish startup file is missing.'
 }
 $RusttyConfig = [IO.Path]::GetFullPath($RusttyConfig)
@@ -74,7 +75,9 @@ $serverConfig = @(
     ('set -g default-shell ' + (Quote-TmuxArgument $FishExe))
     'set -g default-command ""'
     ('set-environment -g SHELL ' + (Quote-TmuxArgument $FishExe))
-    ('set-environment -g XDG_CONFIG_HOME ' + (Quote-TmuxArgument $nativeConfig))
+    ('set-environment -g FISH_NATIVE_CONFIG_HOME ' + (Quote-TmuxArgument $nativeConfig))
+    # Remove the former native-only XDG override; MSYS must normalize its own home.
+    'set-environment -gu XDG_CONFIG_HOME'
     ('set-environment -g FISH_DOTFILES_ROOT ' + (Quote-TmuxArgument $DotfilesRoot))
     ('set-environment -g STARSHIP_CONFIG ' + (Quote-TmuxArgument $starshipConfig))
     ('set-environment -g STARSHIP_EXE ' + (Quote-TmuxArgument $StarshipExe))
@@ -97,6 +100,7 @@ if ($settings -match '(?m)^[ \t]*tmuxx-config-file[ \t]*=') {
     $settings = $settings.TrimEnd("`r", "`n") + "`n`n# Native release Fish and dotfiles startup for new tmuxx panes.`n" + $setting + "`n"
 }
 
+& (Join-Path $PSScriptRoot 'install-fish.ps1') -DotfilesRoot $DotfilesRoot -ConfigDirectory (Join-Path $nativeConfig 'fish')
 Write-BackedUpConfig $TmuxxConfig $serverConfig
 Write-BackedUpConfig $RusttyConfig $settings
 if ($ApplyToRunningServer) {

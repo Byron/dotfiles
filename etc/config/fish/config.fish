@@ -4,7 +4,8 @@ if test -d "$HOME/.cargo/bin"
 end
 
 if status is-interactive
-    set -gx STARSHIP_CONFIG "$HOME/.dotfiles/etc/config/starship.toml"
+    set -l config_root (path dirname (path dirname (path resolve (status filename))))
+    set -gx STARSHIP_CONFIG "$config_root/starship.toml"
     if command -q starship
         starship init fish | source
     else if test -x "$HOME/.cargo/bin/starship"
