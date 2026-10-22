@@ -24,6 +24,17 @@ function l
     command eza -abgl $argv
 end
 
+# Native Fish does not autoload the shared functions directory yet. Use the same
+# Windows launcher as Git Bash, passing native paths and every argument through.
+function codex-dev
+    set -l launcher "$HOME/AppData/Local/Programs/CodexDev/codex-dev.ps1"
+    if not test -f "$launcher"
+        printf 'codex-dev: Installed launcher not found: %s\n' "$launcher" >&2
+        return 1
+    end
+    command pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$launcher" $argv
+end
+
 # tmuxx supplies these checkout paths. This fallback also permits explicitly
 # sourcing this adapter when FISH_DOTFILES_ROOT is set by another launcher.
 if not set -q STARSHIP_CONFIG; and set -q FISH_DOTFILES_ROOT
