@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Supersede"
+  short_description: "Solve a PR’s underlying problem independently"
+  default_prompt: "Use $pr-supersede to independently solve the problem behind this PR and open a replacement that explains the issue and its relationship to Git."
