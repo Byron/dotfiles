@@ -53,90 +53,90 @@
   {
     "context": "Terminal",
     "unbind": {
-      "alt-cmd-r": "terminal::RerunTask"
-    }
+      "alt-cmd-r": "terminal::RerunTask",
+    },
   },
   {
     "context": "Workspace || Editor",
     "unbind": {
-      "cmd-shift-k": "git::Push"
-    }
+      "cmd-shift-k": "git::Push",
+    },
   },
   {
     "context": "GitPanel",
     "unbind": {
-      "ctrl-g up": "git::Push"
-    }
+      "ctrl-g up": "git::Push",
+    },
   },
   {
     "context": "Terminal",
     "bindings": {
-      "ctrl-shift-x": "terminal::ToggleViMode"
-    }
+      "ctrl-shift-x": "terminal::ToggleViMode",
+    },
   },
   {
     "context": "Terminal",
     "unbind": {
-      "ctrl-shift-space": "terminal::ToggleViMode"
-    }
+      "ctrl-shift-space": "terminal::ToggleViMode",
+    },
   },
   {
     "context": "Workspace",
     "bindings": {
-      "alt-cmd-n": "workspace::ToggleBottomDock"
-    }
+      "alt-cmd-n": "workspace::ToggleBottomDock",
+    },
   },
   {
     "context": "Workspace",
     "unbind": {
-      "cmd-j": "workspace::ToggleBottomDock"
-    }
+      "cmd-j": "workspace::ToggleBottomDock",
+    },
   },
   {
     "context": "Editor",
     "unbind": {
-      "cmd-shift-k": "editor::DeleteLine"
-    }
+      "cmd-shift-k": "editor::DeleteLine",
+    },
   },
   {
     "context": "BufferInlineAssistant && inline_assistant_idle > Editor && !showing_completions",
     "bindings": {
-      "ctrl-shift-enter": "inline_assistant::SendToThread"
-    }
+      "ctrl-shift-enter": "inline_assistant::SendToThread",
+    },
   },
   {
     "context": "BufferInlineAssistant && inline_assistant_idle > Editor && !showing_completions",
     "unbind": {
-      "shift-enter": "inline_assistant::SendToThread"
-    }
+      "shift-enter": "inline_assistant::SendToThread",
+    },
   },
   {
     "context": "ImageViewer",
     "unbind": {
-      "cmd-=": "image_viewer::ZoomIn"
-    }
+      "cmd-=": "image_viewer::ZoomIn",
+    },
   },
   {
     "context": "ImageViewer",
     "bindings": {
-      "cmd-=": "image_viewer::ZoomIn"
-    }
+      "cmd-=": "image_viewer::ZoomIn",
+    },
   },
   {
     "context": "ImageViewer",
     "unbind": {
-      "cmd-+": "image_viewer::ZoomIn"
-    }
+      "cmd-+": "image_viewer::ZoomIn",
+    },
   },
   {
     "unbind": {
       "cmd-=": [
         "zed::IncreaseBufferFontSize",
         {
-          "persist": false
-        }
-      ]
-    }
+          "persist": false,
+        },
+      ],
+    },
   },
   {
     "context": "Onboarding",
@@ -144,10 +144,10 @@
       "cmd-=": [
         "zed::IncreaseUiFontSize",
         {
-          "persist": false
-        }
-      ]
-    }
+          "persist": false,
+        },
+      ],
+    },
   },
   {
     "context": "Welcome",
@@ -155,9 +155,27 @@
       "cmd-=": [
         "zed::IncreaseUiFontSize",
         {
-          "persist": false
-        }
-      ]
-    }
-  }
+          "persist": false,
+        },
+      ],
+    },
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "cmd-k": "git_panel::FocusEditor",
+    },
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "cmd--": "editor::Fold",
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-_": "editor::Fold",
+    },
+  },
 ]

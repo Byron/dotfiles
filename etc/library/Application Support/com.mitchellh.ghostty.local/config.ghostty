@@ -59,6 +59,8 @@ notify-on-command-finish-action = no-bell,notify
 notify-on-command-finish-exclude = vim
 notify-on-command-finish-exclude = hx
 
+window-vsync = false
+
 # Quick terminal toggle
 window-save-state = always
 quick-terminal-animation-duration = 0.1

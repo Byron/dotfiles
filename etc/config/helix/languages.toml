@@ -6,3 +6,7 @@ auto-format = true
 # checkOnSave = { enable=true, command="clippy" }
 # diagnostics = { experimental = { enable=true } }
 # files = { watcher= "server " }
+
+[[language]]
+name = "markdown"
+soft-wrap.enable = true
