@@ -1,6 +1,9 @@
 # Codex launchers in Fish
 
-`codex` (via `codex-azure`) and `codex-dev` launch with `--profile azure`.
+`codex` runs the installed executable on `PATH` with its usual configuration.
+On Windows, `codex-dev` delegates authentication to the installed PowerShell launcher.
+
+On Linux and macOS, `codex-azure` and `codex-dev` launch with `--profile azure`.
 They reuse `AZURE_OPENAI_API_KEY` from the shell or invocation, including a
 shell variable that has not been exported. With no key set, macOS tries the
 `azure-openai-codex` Keychain entry for the current user. Linux skips Keychain.
@@ -12,7 +15,7 @@ For a key kept only in the current shell:
 
 ```fish
 read --silent --prompt-str 'Azure OpenAI API key: ' --global AZURE_OPENAI_API_KEY
-codex
+codex-azure
 codex-dev
 set --erase --global AZURE_OPENAI_API_KEY
 ```
@@ -29,8 +32,9 @@ do not save credentials or alter the caller's key. Credential handling suppresse
 Fish command tracing. Arguments and the Codex exit status pass through unchanged.
 
 The `azure` profile must already be configured in the active Codex configuration.
-`codex-dev` runs `~/.cargo/bin/codex-dev/bin/codex`; `codex` uses the executable
-on `PATH`. Existing OpenAI launchers retain their separate authentication.
+`codex-dev` runs `~/.cargo/bin/codex-dev/bin/codex` on Linux and macOS.
+`codex-azure` uses the executable on `PATH`. Existing OpenAI launchers retain
+their separate authentication.
 
 To verify the wrappers without real credentials or API requests:
 

@@ -123,8 +123,16 @@ class CodexFishTests(unittest.TestCase):
         self.assertNotIn(KEY, wrapper_trace)
 
     def test_wrappers_forward_binary_profile_arguments_and_exit_status(self):
+        shutil.copy2(self.env["CODEX_TEST_BIN"], self.bin / "codex")
+        result = self.run_fish(
+            f'source "{FUNCTIONS}/codex.fish"; codex $argv', ARGS,
+            {"CODEX_TEST_STATUS": "7"},
+        )
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {"key": None, "args": ARGS})
+
         for wrapper, executable in (
-            ("codex", "codex"), ("codex-azure", "codex"),
+            ("codex-azure", "codex"),
             ("codex-dev", str(Path.home() / ".cargo/bin/codex-dev/bin/codex")),
         ):
             result = self.run_fish(

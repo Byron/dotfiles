@@ -28,3 +28,25 @@ Use your `XDG_CONFIG_HOME` path instead if it differs from `~/.config`.
 ```
 curl -sS https://raw.githubusercontent.com/Byron/dotfiles/master/bootstrap.sh | bash
 ```
+
+### Windows fish (Rustty/tmuxx)
+
+From PowerShell in this checkout, run:
+
+```powershell
+./bin/install-fish.ps1
+```
+
+This defaults to `../fish-shell/target/msys2/release/fish.exe`; pass `-FishExe`
+to select another MSYS2 build. It asks fish for its configuration directory,
+backs up existing configuration, and connects the startup config, functions,
+completions, and snippets to this checkout. Future edits apply to new shells.
+Universal variables stay local. Open a new Rustty/tmuxx pane after installing;
+the existing shell launch command, including `--interactive-language=bash`,
+can stay as configured.
+
+On Windows, `codex-dev` uses the same PowerShell launcher as Git Bash:
+`~/AppData/Local/Programs/CodexDev/codex-dev.ps1`. That launcher manages the
+development executable and authentication instead of using macOS Keychain.
+It selects the Azure profile. `codex` runs the installed CLI with its normal
+configuration; `codex-azure` remains an explicit Azure wrapper.

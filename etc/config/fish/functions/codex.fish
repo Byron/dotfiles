@@ -1,3 +1,3 @@
-function codex --wraps codex-azure --description 'Run Codex with Azure OpenAI by default'
-    codex-azure $argv
+function codex --description 'Run installed Codex with its normal configuration'
+    command codex $argv
 end
