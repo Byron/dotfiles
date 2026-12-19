@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitButler GPUI Video"
+  short_description: "Make captioned GitButler before-and-after videos"
+  default_prompt: "Use $gitbutler-gpui-video to show what changed in this GitButler stack with a side-by-side video and editable subtitles."
