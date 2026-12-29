@@ -32,22 +32,6 @@
             },
           },
           {
-            "name": "gpt-6.1-sol",
-            "max_tokens": 240000,
-            "max_output_tokens": 32000,
-            "max_completion_tokens": 200000,
-            "reasoning_effort": "medium",
-            "capabilities": {
-              "tools": true,
-              "images": true,
-              "parallel_tool_calls": true,
-              "prompt_cache_key": true,
-              "chat_completions": false,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": false,
-            },
-          },
-          {
             "name": "gpt-6.3-astra",
             "max_tokens": 250000,
             "max_output_tokens": 32000,
@@ -101,7 +85,15 @@
     "dock": "right",
   },
   "excerpt_context_lines": 4,
-  "agent_servers": {},
+  "agent_servers": {
+    "github-copilot-cli": {
+      "default_config_options": {
+        "mode": "https://agentclientprotocol.com/protocol/session-modes#autopilot",
+        "model": "gpt-6.3-astra",
+      },
+      "type": "registry",
+    },
+  },
   "outline_panel": {
     "dock": "left",
     "indent_guides": {
@@ -147,6 +139,7 @@
   },
   "remove_trailing_whitespace_on_save": false,
   "agent": {
+    "show_turn_stats": true,
     "threads_sidebar": {
       "position": "left",
     },
@@ -160,8 +153,8 @@
     },
     "flexible": true,
     "message_editor_min_lines": 4,
-    "expand_terminal_card": true,
-    "expand_edit_card": true,
+    "expand_terminal_card": false,
+    "expand_edit_card": false,
     "play_sound_when_agent_done": "always",
     "single_file_review": false,
     "enable_feedback": false,
@@ -203,10 +196,10 @@
     "dock": "right",
     "default_profile": "allow-all",
     "default_model": {
-      "effort": "medium",
+      "effort": "high",
       "enable_thinking": true,
       "provider": "Azure",
-      "model": "gpt-6.2-sol",
+      "model": "gpt-6.3-astra",
     },
     "favorite_models": [],
     "inline_assistant_model": {

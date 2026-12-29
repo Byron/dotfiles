@@ -20,20 +20,20 @@ The recorder saves the prior frame as 0.png. It dispatches one regular driver in
 
 Keep the original captures in edit/before1/add, edit/after1/add, and so on. Inspect the actual target image and its preceding states on both sides. Select a tight, stable, unambiguous rectangle in native PNG coordinates, excluding badges or other delayed changes. Pick a verified final image as target. The renderer checks that its RGB pixels differ at the start, match by the end of every take, and stay matched after the first hit. If visibility or target coordinates differ between revisions, adapt detection explicitly, verify by eye and document the endpoint. Verify the resulting file state on disk too.
 
-Use this plan with [the renderer](render.md), adjusting every coordinate to the footage. Use up to four actions per summary. The lead is an introductory hold in seconds. Playback then follows the captured timestamps at 1×. Extra time holds the result. Preserve enough time for the slower side. The summary uses all rounds. The timers in the clip show only the selected pair.
+This example assumes a 940 × 580 window on a 2× display. Use this plan with [the renderer](render.md), replacing the example revision labels with the measured builds’ Change-Ids and adjusting every coordinate to the footage. Use up to four actions per summary. The lead is an introductory hold in seconds. Playback then follows the captured timestamps at 1×. Extra time holds the result. Preserve enough time for the slower side. The summary uses all rounds. The timers in the clip show only the selected pair.
 
 ```json
 {
   "name":"webkit","fps":60,"rounds":3,"play":2,
-  "revisions":["20d584a375","0116c6ac2d"],
+  "revisions":["Stack base","xwkrtqo"],
   "context":"WebKit   /   417,002 tracked files   /   Release builds",
-  "crop":[600,90,1880,942],
+  "panel":[940,580],
   "scenes":[{
     "id":"add","short":"Create a file","title":"Create Notes.md",
     "duration":5,"lead":1.25,"preview":2.1,
     "caption":"The timer stops when Notes.md appears in the file list.",
     "roi":[676,421,904,463],"target":"before1/add/3.png",
-    "highlight":[12,229,325,269]
+    "highlight":[310,206,530,236]
   }],
   "summary":{"duration":5,"caption":"Measured from command start to the first frame showing the change."}
 }

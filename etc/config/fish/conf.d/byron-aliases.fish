@@ -110,6 +110,10 @@ function cdd --wraps=cd-repo --description 'alias cdd=cd-repo'
     cd-repo $argv
 end
 
+function cod --wraps=codex-dev --description "alias cod=codex-dev"
+    codex-dev $argv
+end
+
 function wts --wraps='wt switch' --description 'alias wts=wt switch'
     wt switch $argv
 end

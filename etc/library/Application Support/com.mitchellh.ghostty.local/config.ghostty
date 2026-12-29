@@ -148,3 +148,9 @@ tmuxx-ssh-command-host = byron@20.240.62.172 = & "C:/Users/byron/Desktop/dev/gho
 tmuxx-ssh-env-command-host = byron@20.240.62.172 = AZURE_OPENAI_API_KEY = security find-generic-password -s azure-openai-codex-windows -w
 tmuxx-theme-session = rustty-11800-442 = GitHub Dark High Contrast
 tmuxx-theme-session = rustty-9644-539 = Cobalt Neon
+
+# Outliner icons for the hero branch's remote CI status reported by Interactive Tix.
+outliner-metadata-icon = remote-branch-ci-status = pending => ⏳
+outliner-metadata-icon = remote-branch-ci-status = failure => 🔴
+outliner-metadata-icon = remote-branch-ci-status = success => 🟢
+outliner-metadata-icon = remote-branch-ci-status = conflict => ⛔
